@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cjwqkmuub7cdc"]
+
+[ext_resource type="Texture2D" uid="uid://0xme5seaduv3" path="res://assets/Sprites/Planes/planeRed1.png" id="1_h00vy"]
+[ext_resource type="Script" uid="uid://dk66023hqnkd2" path="res://scenes/Player/player.gd" id="1_ky53y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ky53y"]
+radius = 32.24903
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_ky53y")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_h00vy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ky53y")
