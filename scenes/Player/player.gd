@@ -8,16 +8,26 @@ class_name Player
 @export var max_speed: float = 400.0
 @export var roataion_speed: float = 2.0
 
+var _is_started: bool = false
+var _should_process_input: bool = true
+
 
 func _physics_process(delta: float) -> void:
+	# Check for jump input
+	if Input.is_action_just_pressed("ui_accept") and _should_process_input == true:
+		velocity.y = jump_force
+		rotation = deg_to_rad(-30)
+		if not _is_started:
+			_is_started = true
+			SignalHub.emit_on_game_started()
+		
+	if not _is_started:
+		return
+		
 	# Apply gravity
 	velocity.y += gravity * delta
 	velocity.y = min(velocity.y, max_speed)
 	
-	# Check for jump input
-	if Input.is_action_just_pressed("ui_accept"):
-		velocity.y = jump_force
-		rotation = deg_to_rad(-30)
 	
 	# Move the player when falling
 	move_and_slide()

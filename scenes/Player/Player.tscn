@@ -1,16 +1,45 @@
-[gd_scene load_steps=4 format=3 uid="uid://cjwqkmuub7cdc"]
+[gd_scene load_steps=7 format=3 uid="uid://cjwqkmuub7cdc"]
 
-[ext_resource type="Texture2D" uid="uid://0xme5seaduv3" path="res://assets/Sprites/Planes/planeRed1.png" id="1_h00vy"]
 [ext_resource type="Script" uid="uid://dk66023hqnkd2" path="res://scenes/Player/player.gd" id="1_ky53y"]
+[ext_resource type="Texture2D" uid="uid://bhtp40browd7" path="res://assets/Sprites/Planes/planeGreen1.png" id="2_ved6o"]
+[ext_resource type="Texture2D" uid="uid://rmptca3tyd" path="res://assets/Sprites/Planes/planeGreen2.png" id="3_xcisb"]
+[ext_resource type="Texture2D" uid="uid://svnhgn6ivupy" path="res://assets/Sprites/Planes/planeGreen3.png" id="4_socpp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ky53y"]
 radius = 32.24903
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_fxc31"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ved6o")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ved6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xcisb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_socpp")
+}],
+"loop": true,
+"name": &"move",
+"speed": 10.0
+}]
+
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_ky53y")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_h00vy")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_ky53y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_fxc31")
+animation = &"idle"
+autoplay = "idle"

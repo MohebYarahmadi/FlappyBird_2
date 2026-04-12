@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://bs4h0tsfpaua7"]
+
+[ext_resource type="Script" uid="uid://copgm6slvwfmi" path="res://scenes/Main/main.gd" id="1_8llo8"]
+[ext_resource type="PackedScene" uid="uid://cjwqkmuub7cdc" path="res://scenes/Player/Player.tscn" id="1_bvmdu"]
+[ext_resource type="Texture2D" uid="uid://b21vk107yiyb5" path="res://assets/Sprites/background.png" id="1_owiiy"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_8llo8")
+
+[node name="BG" type="Sprite2D" parent="."]
+position = Vector2(0, -100)
+scale = Vector2(2, 2)
+texture = ExtResource("1_owiiy")
+centered = false
+
+[node name="Player" parent="." instance=ExtResource("1_bvmdu")]
+position = Vector2(230, 262)

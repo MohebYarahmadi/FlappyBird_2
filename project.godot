@@ -14,6 +14,10 @@ config/name="FlappyBirdClone"
 config/features=PackedStringArray("4.5", "Mobile")
 config/icon="uid://dcl7d45aer8jv"
 
+[autoload]
+
+SignalHub="*res://globals/signal_hub.gd"
+
 [display]
 
 window/size/viewport_width=480
