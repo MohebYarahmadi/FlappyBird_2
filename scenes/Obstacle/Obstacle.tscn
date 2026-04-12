@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://cv151j15yijxu"]
+
+[ext_resource type="Script" uid="uid://b8f7jvoesgt2f" path="res://scenes/Obstacle/obstacle.gd" id="1_ahgrs"]
+[ext_resource type="Texture2D" uid="uid://28ghy7f31tjr" path="res://assets/Sprites/rockSnowDown.png" id="1_xlhb7"]
+[ext_resource type="Texture2D" uid="uid://cm8hpe7pv6gx5" path="res://assets/Sprites/rockSnow.png" id="2_ahgrs"]
+
+[node name="Obstacle" type="Node2D"]
+scale = Vector2(2, 2)
+script = ExtResource("1_ahgrs")
+
+[node name="Top" type="Area2D" parent="."]
+position = Vector2(0, -180)
+
+[node name="Sprite2D" type="Sprite2D" parent="Top"]
+texture = ExtResource("1_xlhb7")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Top"]
+polygon = PackedVector2Array(-53, -118, 52, -118, 16, 114, 8, 114)
+
+[node name="Bottom" type="Area2D" parent="."]
+position = Vector2(0, 180)
+
+[node name="Sprite2D" type="Sprite2D" parent="Bottom"]
+texture = ExtResource("2_ahgrs")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Bottom"]
+polygon = PackedVector2Array(7, -111, 16, -111, 53, 118, -53, 118)
+
+[connection signal="body_entered" from="Top" to="." method="_on_top_body_entered"]
+[connection signal="body_entered" from="Bottom" to="." method="_on_bottom_body_entered"]

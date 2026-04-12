@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://bs4h0tsfpaua7"]
+[gd_scene load_steps=5 format=3 uid="uid://bs4h0tsfpaua7"]
 
 [ext_resource type="Script" uid="uid://copgm6slvwfmi" path="res://scenes/Main/main.gd" id="1_8llo8"]
 [ext_resource type="PackedScene" uid="uid://cjwqkmuub7cdc" path="res://scenes/Player/Player.tscn" id="1_bvmdu"]
 [ext_resource type="Texture2D" uid="uid://b21vk107yiyb5" path="res://assets/Sprites/background.png" id="1_owiiy"]
+[ext_resource type="PackedScene" uid="uid://cv151j15yijxu" path="res://scenes/Obstacle/Obstacle.tscn" id="4_brr1f"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_8llo8")
@@ -14,4 +15,7 @@ texture = ExtResource("1_owiiy")
 centered = false
 
 [node name="Player" parent="." instance=ExtResource("1_bvmdu")]
-position = Vector2(230, 262)
+position = Vector2(230, 489)
+
+[node name="Obstacle" parent="." instance=ExtResource("4_brr1f")]
+position = Vector2(696, 438)
