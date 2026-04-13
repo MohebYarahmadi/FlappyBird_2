@@ -42,6 +42,10 @@ folder_colors={
 "res://tools/": "gray"
 }
 
+[physics]
+
+common/physics_interpolation=true
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

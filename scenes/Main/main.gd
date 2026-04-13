@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var spawner: Spawner = $Spawner
 
 
 func _enter_tree() -> void:
@@ -17,4 +18,4 @@ func _process(delta: float) -> void:
 
 
 func game_started() -> void:
-	print("This works")
+	spawner.timer.start()

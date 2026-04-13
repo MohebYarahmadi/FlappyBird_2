@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 	
 	
 	# Move the player when falling
-	move_and_slide()
+	move_and_slide()	# Internal Function to move the body based on Velocity
 	
 	# Rotate the player
 	rotate_player(delta)
