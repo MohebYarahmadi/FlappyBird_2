@@ -14,6 +14,7 @@ config/name="FlappyBirdClone"
 run/main_scene="uid://bs4h0tsfpaua7"
 config/features=PackedStringArray("4.5", "Mobile")
 config/icon="uid://dcl7d45aer8jv"
+config/tags=PackedStringArray("2d_academy")
 
 [autoload]
 

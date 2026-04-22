@@ -7,6 +7,7 @@
 [node name="Obstacle" type="Node2D"]
 scale = Vector2(2, 2)
 script = ExtResource("1_ahgrs")
+move_speed = null
 
 [node name="Top" type="Area2D" parent="."]
 position = Vector2(0, -180)
@@ -26,5 +27,9 @@ texture = ExtResource("2_ahgrs")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Bottom"]
 polygon = PackedVector2Array(7, -111, 16, -111, 53, 118, -53, 118)
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(83, 0)
+
 [connection signal="body_entered" from="Top" to="." method="_on_top_body_entered"]
 [connection signal="body_entered" from="Bottom" to="." method="_on_bottom_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
